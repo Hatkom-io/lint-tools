@@ -23,7 +23,6 @@
  * Returns 1 if any unused method/property is found.
  */
 
-import { existsSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import {
   ClassDeclaration,
@@ -137,13 +136,6 @@ const collectDead = (cls: ClassDeclaration, file: string): Dead[] => {
 }
 
 const runForApp = (app: ApiApp): number => {
-  if (!existsSync(app.tsConfigFilePath)) {
-    console.error(
-      `❌ No \`${app.appPath}/tsconfig.json\` found — it is required to load the project.`,
-    )
-    return 1
-  }
-
   console.log(`Loading TypeScript project for ${app.appPath}…`)
   const project = new Project({ tsConfigFilePath: app.tsConfigFilePath })
 

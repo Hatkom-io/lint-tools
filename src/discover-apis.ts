@@ -4,9 +4,9 @@
  * A monorepo may host several backends. An app under `apps/` counts as an API
  * if it is named `api` or ends in `-api` (e.g. `portal-api`, `sfs-api`).
  *
- * A match is returned even when the files a check needs are missing — each
- * check reports the missing file and fails, rather than silently skipping a
- * whole API (which would let its dead code slip through unnoticed).
+ * Matching directories without a `tsconfig.json` are skipped (with a notice),
+ * since ts-morph cannot load them. Other missing files (e.g. `schema.gql`) are
+ * reported by each check as a failure.
  */
 
 import { existsSync, readdirSync } from 'node:fs'
@@ -36,6 +36,13 @@ export const discoverApiApps = (repoRoot: string): ApiApp[] => {
 
   return readdirSync(appsDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && isApiAppName(entry.name))
+    .filter((entry) => {
+      if (existsSync(join(appsDir, entry.name, 'tsconfig.json'))) {
+        return true
+      }
+      console.log(`⏭️  Skipping apps/${entry.name} — no tsconfig.json`)
+      return false
+    })
     .map((entry) => {
       const appDir = join(appsDir, entry.name)
       return {

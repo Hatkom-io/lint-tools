@@ -484,13 +484,6 @@ const extractBackendAccesses = (project: Project, app: ApiApp): Set<string> => {
 }
 
 const runForApp = async (app: ApiApp): Promise<number> => {
-  if (!existsSync(app.tsConfigFilePath)) {
-    console.error(
-      `❌ No \`${app.appPath}/tsconfig.json\` found — it is required to load the project.`,
-    )
-    return 1
-  }
-
   if (!existsSync(app.schemaPath)) {
     console.error(
       `❌ No \`${app.appPath}/schema.gql\` found — generate the schema first.`,

@@ -30,9 +30,9 @@ Conventions baked in:
 
 - API apps are auto-discovered: any `apps/*` directory named `api` or ending in
   `-api` (e.g. `portal-api`, `sfs-api`). Each is checked separately and excluded
-  from frontend discovery. A missing `tsconfig.json` or `schema.gql` fails that
-  API's check (exit `1`) instead of skipping it, so an API cannot drop out of
-  linting unnoticed; the other APIs are still checked.
+  from frontend discovery. Directories without a `tsconfig.json` are skipped
+  (a notice is printed). A missing `schema.gql` fails that API's check (exit
+  `1`); the other APIs are still checked.
 - Frontend apps are auto-discovered: any `apps/*` directory containing a
   `graphql-env.ts` (so adding a new frontend needs no config change). A
   frontend is matched to an API by the gql.tada `schema` path in its
