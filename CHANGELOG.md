@@ -1,3 +1,9 @@
+## [1.5.3](https://github.com/Hatkom-io/lint-tools/compare/v1.5.2...v1.5.3) (2026-12-01)
+
+### Bug Fixes
+
+* skip api app dirs without a tsconfig ([2cf0b54](https://github.com/Hatkom-io/lint-tools/commit/2cf0b540dc73d1df9a4a7825ed338c27a261109b))
+
 ## [1.5.1](https://github.com/Hatkom-io/lint-tools/compare/v1.5.0...v1.5.1) (2026-11-21)
 
 
